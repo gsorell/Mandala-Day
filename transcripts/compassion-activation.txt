@@ -1,39 +1,46 @@
+[pause 2.3s]
 Begin by letting yourself arrive.
-[pause 3.7s]
+[pause 3.6s]
 Let the body settle enough that you can feel your own presence.
-[pause 3.2s]
+[pause 3.3s]
 Be as you are.
-[pause 27.4s]
+[pause 27.6s]
 Sense the area of the chest.
 [pause 3.8s]
 Don't narrow attention.
-[pause 3.9s]
-Notice the chest gently without examining it,
-[pause 2.3s]
+[pause 3.8s]
+Notice the chest gently, without examining it,
+[pause 2.4s]
 allowing for whatever is there, a
-[pause 7.2s]
+[pause 7.1s]
 responsiveness,
-[pause 4.7s]
-a tenderness,
-[pause 9.3s]
-whatever is there.
-Let it be exactly as it is.
-[pause 10.6s]
-Don't improve it.
+[pause 14.9s]
+whatever is there, let it be exactly as it is,
+[pause 10.4s]
+don't improve it,
 [pause 8.2s]
-Don't withdraw from it.
+don't withdraw from it,
 [pause 9.4s]
-Breathe normally.
-Stay present.
-[pause 13.0s]
-Without defence or commentary is
+breathe normally, stay present.
+[pause 10.1s]
+The willingness to remain, without defence or commentary,
+[pause 2.6s]
+is compassion.
+[pause 20.6s]
+Soon, all of us will die.
+[pause 5.3s]
+Our hopes and fears will go with us.
+[pause 10.4s]
+Everyone is looking for somewhere to rest.
+[pause 4.5s]
+May we develop compassion as boundless as the sky,
 [pause 1.6s]
-compassion.
-[pause 11.4s]
+for ourselves and for all beings.
+[pause 4.8s]
 Nothing dramatic is required.
-[pause 7.0s]
+[pause 2.7s]
 Just stay.
-[pause 39.1s]
+[pause 16.6s]
 Gently begin the mantra,
 [pause 1.7s]
 silently or aloud.
@@ -41,9 +48,13 @@ silently or aloud.
 If the mind wanders, return to the sound of the mantra,
 [pause 1.7s]
 or the feeling of presence in the chest.
-[pause 287.7s]
-Toward the end, allow the mantra to fade on its own.
-[pause 7.3s]
+[pause 4.4s]
+No correction is needed.
+[pause 260.7s]
+Allow the mantra to fade on its own.
+[pause 7.2s]
 Let the sense of compassion remain.
-[pause 29.7s]
-Simply carry this awareness of compassion into the rest of your day.
+[pause 24.8s]
+Don't conclude the practice,
+[pause 2.3s]
+simply carry this awareness of compassion into the rest of your day.
