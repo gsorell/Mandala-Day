@@ -14,6 +14,8 @@ import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useApp } from '../context/AppContext';
 import { SessionCard } from '../components/SessionCard';
 import { MandalaComplete } from '../components/MandalaComplete';
+import { SpecialDayCard } from '../components/SpecialDayCard';
+import { specialDayFor } from '../data/specialDays';
 import { getSessionById } from '../data/sessions';
 import { consumePendingPractice } from '../services/pendingPractice';
 import { colors, typography, spacing, borderRadius } from '../utils/theme';
@@ -66,6 +68,7 @@ export const TodayScreen: React.FC = () => {
   }, [navigation]);
 
   const today = format(new Date(), 'EEEE, MMMM d');
+  const specialDay = specialDayFor();
 
   // Check if all sessions are completed for today
   const allSessionsComplete =
@@ -117,6 +120,8 @@ export const TodayScreen: React.FC = () => {
           <Text style={styles.greeting}>Today</Text>
           <Text style={styles.date}>{today}</Text>
         </View>
+
+        {specialDay && <SpecialDayCard day={specialDay} />}
 
         <View style={styles.sessionsContainer}>
           <Text style={styles.sectionTitle}>Your Mandala</Text>
