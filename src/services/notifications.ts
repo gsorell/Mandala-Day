@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import * as Device from 'expo-device';
 import { Platform } from 'react-native';
 import { format, parseISO } from 'date-fns';
-import { DailySessionInstance, UserSchedule } from '../types';
+import { DailySessionInstance, SessionStatus, UserSchedule } from '../types';
 import { getSessionById } from '../data/sessions';
 import { TEACHINGS, teachingIndexForDate } from '../data/teachings';
 import { getDailyInstances, getUserSchedule } from './storage';
@@ -274,6 +274,28 @@ export const clearNotificationsForPractice = async (
   }
 };
 
+// Cancel the pending session reminders for specific instances, outright. Used by the
+// silent sit, which can complete sessions hours before their scheduled time — a
+// deferred reminder would otherwise still fire later for a session already sat.
+export const cancelSessionNotificationsFor = async (instanceIds: string[]): Promise<void> => {
+  if (Platform.OS === 'web' || instanceIds.length === 0) return;
+  try {
+    const ids = new Set(instanceIds);
+    const pending = await Notifications.getAllScheduledNotificationsAsync();
+    for (const notification of pending) {
+      const data = notification.content.data as
+        | { kind?: NotificationKind; instanceId?: string }
+        | undefined;
+      if ((data?.kind ?? 'session') !== 'session' || !data?.instanceId) continue;
+      if (ids.has(data.instanceId)) {
+        await Notifications.cancelScheduledNotificationAsync(notification.identifier);
+      }
+    }
+  } catch (error) {
+    console.error('Error cancelling session notifications:', error);
+  }
+};
+
 // Shared quiet-hours test. Handles windows that span midnight (e.g. 22:00–07:00).
 const isInQuietHours = (time: Date, quietHours: UserSchedule['quietHours']): boolean => {
   if (!quietHours.enabled) return false;
@@ -309,6 +331,9 @@ export const scheduleSessionNotification = async (
 ): Promise<string | null> => {
   const session = getSessionById(instance.templateId);
   if (!session) return null;
+
+  // Already sat (e.g. early, in a silent sit) — nothing to remind about.
+  if (instance.status === SessionStatus.COMPLETED) return null;
 
   const scheduledTime = parseISO(instance.scheduledAt);
   const now = new Date();

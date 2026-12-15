@@ -82,6 +82,12 @@ export const TodayScreen: React.FC = () => {
       instance.status === SessionStatus.UPCOMING
   )?.id;
 
+  // Evening catch-up: sit everything not yet completed in one silent stretch.
+  const remaining = todayInstances.filter((i) => i.status !== SessionStatus.COMPLETED);
+  const remainingMin = Math.round(
+    remaining.reduce((sum, i) => sum + (getSessionById(i.templateId)?.durationSec ?? 0), 0) / 60
+  );
+
   return (
     <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
       <ScrollView
@@ -136,6 +142,17 @@ export const TodayScreen: React.FC = () => {
             />
           ))}
         </View>
+
+        {remaining.length >= 2 && (
+          <TouchableOpacity
+            style={styles.silentSitLink}
+            onPress={() => navigation.navigate('SilentSit')}
+          >
+            <Text style={styles.silentSitText}>
+              Sit the remaining {remaining.length} in silence · {remainingMin} min
+            </Text>
+          </TouchableOpacity>
+        )}
 
         <View style={styles.gentleReminder}>
           <Text style={styles.reminderText}>
@@ -235,6 +252,17 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
     marginBottom: spacing.md,
+  },
+  silentSitLink: {
+    alignSelf: 'center',
+    paddingVertical: spacing.sm,
+    paddingHorizontal: spacing.md,
+  },
+  silentSitText: {
+    color: colors.textTertiary,
+    fontSize: typography.fontSizes.sm,
+    textDecorationLine: 'underline',
+    textDecorationColor: colors.textMuted,
   },
   gentleReminder: {
     alignItems: 'center',

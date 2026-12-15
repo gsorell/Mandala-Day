@@ -11,6 +11,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AppProvider, useApp } from './src/context/AppContext';
 import { TodayScreen } from './src/screens/TodayScreen';
 import { SessionPlayerScreen } from './src/screens/SessionPlayerScreen';
+import { SilentSitScreen } from './src/screens/SilentSitScreen';
 import { SessionCompleteScreen } from './src/screens/SessionCompleteScreen';
 import { MandalaCompleteScreen } from './src/screens/MandalaCompleteScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
@@ -511,6 +512,15 @@ const AppNavigator: React.FC = () => {
             <Stack.Screen
               name="SessionPlayer"
               component={SessionPlayerScreen}
+              options={{
+                presentation: 'fullScreenModal',
+                animation: 'none',
+                gestureEnabled: false,
+              }}
+            />
+            <Stack.Screen
+              name="SilentSit"
+              component={SilentSitScreen}
               options={{
                 presentation: 'fullScreenModal',
                 animation: 'none',
